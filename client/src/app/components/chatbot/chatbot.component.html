@@ -1,0 +1,21 @@
+<div class="chatbot-container" *ngIf="isOpen">
+  <div class="chatbot-header">
+    <span>AI Assistant</span>
+    <button class="close-btn" (click)="closeChat()">&times;</button>
+  </div>
+  <div class="chatbot-messages" #scrollContainer>
+    <div *ngFor="let msg of messages" [ngClass]="{'msg-user': msg.isUser, 'msg-bot': !msg.isUser}">
+      <div class="msg-bubble">
+        {{msg.text}}
+      </div>
+      <div class="msg-time">{{msg.timestamp | date:'shortTime'}}</div>
+    </div>
+    <div *ngIf="isLoading" class="msg-bot">
+      <div class="msg-bubble">...</div>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Type a message...">
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
